@@ -16,3 +16,16 @@ This repository contains machine learning, deep learning, and AI alignment resea
   * Middle-layer steering (**Layer 12**) provides robust buffer protection against out-of-distribution language collapse.
 
 👉 **[Read the Full Project Documentation & Methodology in `mats_probing/`](mats_probing/README.md)**
+
+---
+
+## 🧪 AI Safety & Agent Evaluations
+
+### **[Parametric Memory vs. Tool-Augmented Execution (UK AISI Inspect)](inspect_tool_eval/)**
+* **Focus:** Offline 3-regime ablation (`direct` vs. `cot` vs. `agent` tool-calling) on `Qwen2.5-0.5B-Instruct` using `inspect-ai`, separating parametric computation limits from agentic tool-orchestration failures.
+* **Key Findings:**
+  * Single-hop tool calls lift multi-step arithmetic and synthetic registry lookups from **0% → 100%** (overall accuracy **25.0% → 75.0%**).
+  * Multi-hop composition (`composable` = **25.0%**) fails via premature parallel tool calls with symbolic placeholder arguments.
+  * Unnecessary tool invocation on trivial queries (`control` drops **100% → 75%**) exposes small-model tool over-reliance.
+
+👉 **[Read the Evaluation Setup & Results in `inspect_tool_eval/`](inspect_tool_eval/README.md)**

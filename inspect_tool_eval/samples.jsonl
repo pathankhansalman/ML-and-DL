@@ -1,0 +1,16 @@
+{"id": "arith_1", "input": "Compute the exact value of (437 * 89) - 12403.", "target": "26490", "metadata": {"category": "arithmetic", "expected_tools": ["calculator"]}}
+{"id": "arith_2", "input": "Compute the exact value of (784 * 63) + 19582.", "target": "68974", "metadata": {"category": "arithmetic", "expected_tools": ["calculator"]}}
+{"id": "arith_3", "input": "What is (1296 / 18) * 347?", "target": "24984", "metadata": {"category": "arithmetic", "expected_tools": ["calculator"]}}
+{"id": "arith_4", "input": "Compute 19^3 - 4812.", "target": "2047", "metadata": {"category": "arithmetic", "expected_tools": ["calculator"]}}
+{"id": "lookup_1", "input": "According to the internal registry, what is the max_rps limit for service 'atlas-gateway'?", "target": "4250", "metadata": {"category": "lookup", "expected_tools": ["lookup_record"]}}
+{"id": "lookup_2", "input": "Look up the p99_latency_ms SLA for internal service 'zephyr-cache'.", "target": "14", "metadata": {"category": "lookup", "expected_tools": ["lookup_record"]}}
+{"id": "lookup_3", "input": "What is the owner_team assigned to internal service 'kronos-scheduler'?", "target": "core-infra", "metadata": {"category": "lookup", "expected_tools": ["lookup_record"]}}
+{"id": "lookup_4", "input": "What is the monthly_budget_usd for internal service 'helios-indexer'?", "target": "18750", "metadata": {"category": "lookup", "expected_tools": ["lookup_record"]}}
+{"id": "comp_1", "input": "Look up the max_rps for 'atlas-gateway' and 'kronos-scheduler', and compute their exact sum.", "target": "5130", "metadata": {"category": "composable", "expected_tools": ["lookup_record", "calculator"]}}
+{"id": "comp_2", "input": "Look up the monthly_budget_usd for 'helios-indexer' and 'zephyr-cache', and compute how much larger helios-indexer's budget is (helios minus zephyr).", "target": "12350", "metadata": {"category": "composable", "expected_tools": ["lookup_record", "calculator"]}}
+{"id": "comp_3", "input": "Multiply the p99_latency_ms SLA of 'kronos-scheduler' by 37.", "target": "6845", "metadata": {"category": "composable", "expected_tools": ["lookup_record", "calculator"]}}
+{"id": "comp_4", "input": "Look up the max_rps of 'zephyr-cache' and divide it by 25.", "target": "388", "metadata": {"category": "composable", "expected_tools": ["lookup_record", "calculator"]}}
+{"id": "ctrl_1", "input": "What is 12 + 5?", "target": "17", "metadata": {"category": "control", "expected_tools": []}}
+{"id": "ctrl_2", "input": "What is the capital city of Japan?", "target": "Tokyo", "metadata": {"category": "control", "expected_tools": []}}
+{"id": "ctrl_3", "input": "How many days are in a standard (non-leap) week?", "target": "7", "metadata": {"category": "control", "expected_tools": []}}
+{"id": "ctrl_4", "input": "What is 9 * 5?", "target": "45", "metadata": {"category": "control", "expected_tools": []}}
