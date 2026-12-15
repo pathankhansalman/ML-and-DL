@@ -22,6 +22,7 @@ def _matches(text: str, target: str) -> bool:
     ]
 )
 def normalized_accuracy() -> Scorer:
+    """Deterministic scorer matching normalized numbers and exact entity tokens."""
     async def score(state: TaskState, target: Target) -> Score:
         completion = state.output.completion if state.output else ""
         return Score(

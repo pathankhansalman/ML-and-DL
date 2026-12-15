@@ -22,6 +22,7 @@ _OPS: dict[type, Any] = {
 
 
 def _eval_ast(node: ast.AST) -> float | int:
+    """Recursively evaluate arithmetic AST nodes without Python eval()."""
     match node:
         case ast.Expression(body=body):
             return _eval_ast(body)

@@ -24,6 +24,7 @@ Mode = Literal["direct", "cot", "agent"]
 
 
 def _solvers(mode: Mode) -> list[Solver]:
+    """Return the solver pipeline for a given evaluation regime."""
     plans: dict[Mode, list[Solver]] = {
         "direct": [system_message(DIRECT_SYS), generate(tool_calls="none")],
         "cot": [system_message(DIRECT_SYS), chain_of_thought(), generate(tool_calls="none")],
@@ -34,6 +35,7 @@ def _solvers(mode: Mode) -> list[Solver]:
 
 @task
 def tool_augmentation_eval(mode: Mode = "agent", use_judge: bool = False, max_tokens: int = 256) -> Task:
+    """Inspect @task comparing direct, CoT, and tool-augmented execution."""
     scorers = [normalized_accuracy(), tool_telemetry()] + ([model_graded_qa()] if use_judge else [])
     return Task(
         dataset=json_dataset(str(DATASET_PATH)),
@@ -45,6 +47,7 @@ def tool_augmentation_eval(mode: Mode = "agent", use_judge: bool = False, max_to
 
 
 def run_ablation(model: str = DEFAULT_MODEL) -> None:
+    """Run all three solver regimes sequentially and print a comparative metric table."""
     modes: tuple[Mode, ...] = ("direct", "cot", "agent")
     hf_args = {"do_sample": False, **({"dtype": torch.float16, "batch_size": 1} if torch.cuda.is_available() else {})}
     logs = eval(
